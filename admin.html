@@ -1,0 +1,1266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin — Abbas Khawaja</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* ── Login screen ── */
+    .login-screen {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .login-box {
+      background: rgba(255,255,255,0.03);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 50px 44px;
+      width: 100%;
+      max-width: 420px;
+      backdrop-filter: blur(20px);
+    }
+
+    .login-logo {
+      font-size: 2em;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+
+    .login-sub {
+      color: var(--text-muted);
+      font-size: 0.9em;
+      margin-bottom: 36px;
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 0.82em;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      margin-bottom: 8px;
+      font-family: var(--font-mono);
+    }
+
+    .form-input {
+      width: 100%;
+      padding: 12px 16px;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      color: var(--text-primary);
+      font-family: var(--font-mono);
+      font-size: 0.92em;
+      transition: border-color 0.2s, background 0.2s;
+      outline: none;
+    }
+    .form-input:focus {
+      border-color: rgba(100,200,255,0.45);
+      background: rgba(100,200,255,0.04);
+    }
+
+    .form-hint {
+      font-size: 0.75em;
+      color: var(--text-muted);
+      margin-top: 5px;
+    }
+
+    .login-error {
+      color: #f87171;
+      font-size: 0.85em;
+      margin-bottom: 14px;
+      display: none;
+    }
+
+    .login-btn {
+      width: 100%;
+      padding: 13px;
+      background: linear-gradient(135deg, var(--accent-teal), var(--accent-cyan));
+      border: none;
+      border-radius: 10px;
+      color: #07091a;
+      font-weight: 800;
+      font-size: 1em;
+      cursor: pointer;
+      transition: all 0.2s;
+      font-family: var(--font-body);
+    }
+    .login-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(20,184,166,0.4);
+    }
+
+    /* ── Admin layout ── */
+    #admin-panel { display: none; }
+
+    .admin-wrap {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: calc(var(--nav-h) + 40px) 28px 80px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .admin-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 36px;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .admin-title {
+      font-size: 1.8em;
+      font-weight: 800;
+      background: linear-gradient(135deg, var(--accent-cyan), var(--accent-teal));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .save-status {
+      font-size: 0.85em;
+      font-family: var(--font-mono);
+      padding: 6px 14px;
+      border-radius: 20px;
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+    }
+    .save-status.saving  { color: var(--accent-cyan);   border-color: rgba(100,200,255,0.4); }
+    .save-status.saved   { color: #86efac; border-color: rgba(134,239,172,0.4); }
+    .save-status.error   { color: #f87171; border-color: rgba(248,113,113,0.4); }
+
+    /* ── Tabs ── */
+    .admin-tabs {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 32px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 0;
+    }
+
+    .tab-btn {
+      padding: 10px 22px;
+      border-radius: 10px 10px 0 0;
+      border: 1px solid transparent;
+      border-bottom: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 0.88em;
+      cursor: pointer;
+      transition: all 0.2s;
+      position: relative;
+      bottom: -1px;
+    }
+    .tab-btn:hover { color: var(--text-primary); background: var(--card-bg); }
+    .tab-btn.active {
+      color: var(--accent-cyan);
+      background: var(--bg-mid);
+      border-color: var(--border);
+      border-bottom-color: var(--bg-mid);
+    }
+
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+
+    /* ── Editor cards ── */
+    .editor-section {
+      margin-bottom: 30px;
+    }
+
+    .editor-card {
+      background: rgba(255,255,255,0.025);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      margin-bottom: 16px;
+      overflow: hidden;
+    }
+
+    .editor-card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 20px;
+      cursor: pointer;
+      user-select: none;
+      gap: 12px;
+    }
+    .editor-card-header:hover { background: rgba(100,200,255,0.03); }
+
+    .editor-card-label {
+      font-weight: 700;
+      font-size: 0.95em;
+      flex: 1;
+      min-width: 0;
+    }
+
+    .editor-card-sublabel {
+      font-size: 0.78em;
+      color: var(--text-muted);
+      font-family: var(--font-mono);
+      white-space: nowrap;
+    }
+
+    .editor-card-toggle {
+      color: var(--text-muted);
+      font-size: 0.9em;
+      transition: transform 0.2s;
+      flex-shrink: 0;
+    }
+    .editor-card.open .editor-card-toggle { transform: rotate(180deg); }
+
+    .editor-card-body {
+      display: none;
+      padding: 0 20px 20px;
+      border-top: 1px solid var(--border);
+    }
+    .editor-card.open .editor-card-body { display: block; }
+
+    /* ── Field groups ── */
+    .field-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-top: 16px;
+    }
+    .field-grid.full { grid-template-columns: 1fr; }
+
+    .field-group { display: flex; flex-direction: column; gap: 6px; }
+    .field-label {
+      font-size: 0.76em;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      font-family: var(--font-mono);
+    }
+    .field-label .lang-badge {
+      display: inline-block;
+      padding: 1px 6px;
+      border-radius: 4px;
+      font-size: 0.85em;
+      margin-left: 5px;
+    }
+    .field-label .en { background: rgba(100,200,255,0.12); color: var(--accent-cyan); }
+    .field-label .ur { background: rgba(168,85,247,0.12); color: var(--accent-purple); }
+
+    .field-input,
+    .field-textarea {
+      padding: 10px 13px;
+      background: rgba(0,0,0,0.3);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      color: var(--text-primary);
+      font-family: var(--font-mono);
+      font-size: 0.85em;
+      outline: none;
+      width: 100%;
+      transition: border-color 0.2s, background 0.2s;
+    }
+    .field-input:focus,
+    .field-textarea:focus {
+      border-color: rgba(100,200,255,0.4);
+      background: rgba(100,200,255,0.03);
+    }
+    .field-textarea { resize: vertical; min-height: 80px; line-height: 1.5; }
+    .field-textarea.tall { min-height: 130px; }
+    .field-textarea.code { min-height: 160px; font-size: 0.78em; }
+
+    /* ── Delete / add buttons ── */
+    .danger-btn {
+      background: rgba(248,113,113,0.08);
+      border: 1px solid rgba(248,113,113,0.25);
+      color: #f87171;
+      padding: 6px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.8em;
+      font-family: var(--font-body);
+      font-weight: 700;
+      transition: all 0.2s;
+    }
+    .danger-btn:hover { background: rgba(248,113,113,0.18); border-color: rgba(248,113,113,0.5); }
+
+    .add-btn {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 22px;
+      background: rgba(20,184,166,0.08);
+      border: 1px dashed rgba(20,184,166,0.35);
+      border-radius: var(--radius);
+      color: var(--accent-teal);
+      font-weight: 700;
+      font-size: 0.88em;
+      cursor: pointer;
+      width: 100%;
+      justify-content: center;
+      transition: all 0.2s;
+      font-family: var(--font-body);
+      margin-top: 10px;
+    }
+    .add-btn:hover { background: rgba(20,184,166,0.15); border-style: solid; }
+
+    /* ── Image upload ── */
+    .image-upload-row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-top: 14px;
+      flex-wrap: wrap;
+    }
+    .image-preview {
+      width: 70px; height: 70px;
+      border-radius: 8px;
+      object-fit: cover;
+      border: 1px solid var(--border);
+      background: rgba(0,0,0,0.3);
+    }
+    .image-preview.circle { border-radius: 50%; }
+
+    .file-input-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      flex: 1;
+    }
+    .file-input {
+      padding: 8px 12px;
+      background: rgba(0,0,0,0.3);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      color: var(--text-primary);
+      font-size: 0.83em;
+      cursor: pointer;
+      width: 100%;
+    }
+    .file-input::-webkit-file-upload-button {
+      background: rgba(100,200,255,0.12);
+      border: 1px solid rgba(100,200,255,0.3);
+      color: var(--accent-cyan);
+      padding: 4px 12px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 0.85em;
+      margin-right: 10px;
+    }
+
+    /* ── Save bar ── */
+    .save-bar {
+      position: fixed;
+      bottom: 0; left: 0; right: 0;
+      padding: 16px 30px;
+      background: rgba(7,9,26,0.95);
+      border-top: 1px solid var(--border);
+      backdrop-filter: blur(20px);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      z-index: 500;
+    }
+
+    .save-bar-left {
+      font-size: 0.85em;
+      color: var(--text-muted);
+      font-family: var(--font-mono);
+    }
+
+    .save-bar-right {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .save-main-btn {
+      padding: 11px 30px;
+      background: linear-gradient(135deg, var(--accent-teal), var(--accent-cyan));
+      border: none;
+      border-radius: 25px;
+      color: #07091a;
+      font-weight: 800;
+      font-size: 0.95em;
+      cursor: pointer;
+      font-family: var(--font-body);
+      transition: all 0.2s;
+    }
+    .save-main-btn:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(20,184,166,0.4); }
+    .save-main-btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+
+    /* ── Confirm modal ── */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.7);
+      backdrop-filter: blur(6px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 2000;
+      padding: 20px;
+    }
+    .modal-box {
+      background: var(--bg-mid);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 32px;
+      max-width: 400px;
+      width: 100%;
+    }
+    .modal-title { font-size: 1.1em; font-weight: 800; margin-bottom: 12px; }
+    .modal-body { font-size: 0.9em; color: var(--text-muted); margin-bottom: 24px; line-height: 1.6; }
+    .modal-actions { display: flex; gap: 10px; justify-content: flex-end; }
+
+    @media (max-width: 600px) {
+      .field-grid { grid-template-columns: 1fr; }
+      .admin-wrap { padding-left: 14px; padding-right: 14px; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Login screen -->
+  <div id="login-screen" class="login-screen">
+    <div class="login-box">
+      <div class="login-logo gradient-text">AK Admin</div>
+      <div class="login-sub">Secure editor for your personal site</div>
+
+      <div class="form-group">
+        <label class="form-label" for="inp-token">GitHub Personal Access Token</label>
+        <input class="form-input" type="password" id="inp-token" placeholder="ghp_xxxxxxxxxxxx" autocomplete="off">
+        <div class="form-hint">Needs <code>repo</code> write permission. Never stored — entered per session.</div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="inp-password">Admin Password</label>
+        <input class="form-input" type="password" id="inp-password" placeholder="••••••••" autocomplete="off">
+      </div>
+
+      <div class="login-error" id="login-error">Incorrect password or token missing.</div>
+
+      <button class="login-btn" onclick="attemptLogin()">Sign In →</button>
+    </div>
+  </div>
+
+  <!-- Admin panel -->
+  <div id="admin-panel">
+    <nav class="site-nav">
+      <a class="nav-logo" href="index.html">← Back to Site</a>
+      <ul class="nav-links" style="margin-left:auto">
+        <li><span id="save-status" class="save-status">All changes saved</span></li>
+      </ul>
+    </nav>
+
+    <div class="admin-wrap">
+      <div class="admin-header">
+        <div class="admin-title">Content Editor</div>
+        <div style="font-size:0.82em;color:var(--text-muted);font-family:var(--font-mono)" id="repo-info"></div>
+      </div>
+
+      <!-- Tabs -->
+      <div class="admin-tabs">
+        <button class="tab-btn active" onclick="switchTab('meta')">🧑 Identity</button>
+        <button class="tab-btn" onclick="switchTab('about')">📝 About</button>
+        <button class="tab-btn" onclick="switchTab('publications')">📚 Publications</button>
+        <button class="tab-btn" onclick="switchTab('projects')">🔬 Projects</button>
+        <button class="tab-btn" onclick="switchTab('skills')">⚙️ Skills</button>
+        <button class="tab-btn" onclick="switchTab('contact')">✉️ Contact</button>
+      </div>
+
+      <!-- Identity tab -->
+      <div class="tab-panel active" id="tab-meta">
+        <div class="field-grid">
+          <div class="field-group">
+            <label class="field-label">Name <span class="lang-badge en">EN</span></label>
+            <input class="field-input" type="text" id="meta-name" oninput="markDirty()">
+          </div>
+          <div class="field-group">
+            <label class="field-label">Name <span class="lang-badge ur">UR</span></label>
+            <input class="field-input" type="text" id="meta-name_ur" oninput="markDirty()" dir="rtl">
+          </div>
+          <div class="field-group">
+            <label class="field-label">Subtitle <span class="lang-badge en">EN</span></label>
+            <input class="field-input" type="text" id="meta-subtitle" oninput="markDirty()">
+          </div>
+          <div class="field-group">
+            <label class="field-label">Subtitle <span class="lang-badge ur">UR</span></label>
+            <input class="field-input" type="text" id="meta-subtitle_ur" oninput="markDirty()" dir="rtl">
+          </div>
+          <div class="field-group">
+            <label class="field-label">Email</label>
+            <input class="field-input" type="email" id="meta-email" oninput="markDirty()">
+          </div>
+          <div class="field-group">
+            <label class="field-label">LinkedIn URL</label>
+            <input class="field-input" type="url" id="meta-linkedin" oninput="markDirty()">
+          </div>
+          <div class="field-group">
+            <label class="field-label">GitHub URL</label>
+            <input class="field-input" type="url" id="meta-github" oninput="markDirty()">
+          </div>
+        </div>
+
+        <div style="margin-top:28px">
+          <label class="field-label">Profile Picture</label>
+          <div class="image-upload-row">
+            <img id="meta-pic-preview" class="image-preview circle" src="" alt="Profile picture">
+            <div class="file-input-wrap">
+              <input class="file-input" type="file" accept="image/*" id="meta-pic-file"
+                onchange="handleImageUpload(this, 'meta-pic-preview', 'meta-profilePic', true)">
+              <div class="form-hint">Upload a new profile picture. Current: <code id="meta-profilePic-label"></code></div>
+            </div>
+          </div>
+          <input type="hidden" id="meta-profilePic">
+        </div>
+      </div>
+
+      <!-- About tab -->
+      <div class="tab-panel" id="tab-about">
+        <div class="field-grid">
+          <div class="field-group">
+            <label class="field-label">Bio <span class="lang-badge en">EN</span></label>
+            <textarea class="field-textarea tall" id="about-bio" oninput="markDirty()"></textarea>
+          </div>
+          <div class="field-group">
+            <label class="field-label">Bio <span class="lang-badge ur">UR</span></label>
+            <textarea class="field-textarea tall" id="about-bio_ur" oninput="markDirty()" dir="rtl"></textarea>
+          </div>
+          <div class="field-group">
+            <label class="field-label">Lab Name (for link)</label>
+            <input class="field-input" type="text" id="about-labName" oninput="markDirty()">
+          </div>
+          <div class="field-group">
+            <label class="field-label">Lab URL</label>
+            <input class="field-input" type="url" id="about-labUrl" oninput="markDirty()">
+          </div>
+        </div>
+      </div>
+
+      <!-- Publications tab -->
+      <div class="tab-panel" id="tab-publications">
+        <div id="pubs-list"></div>
+        <button class="add-btn" onclick="addPublication()">＋ Add Publication</button>
+      </div>
+
+      <!-- Projects tab -->
+      <div class="tab-panel" id="tab-projects">
+        <div id="projs-list"></div>
+        <button class="add-btn" onclick="addProject()">＋ Add Research Project</button>
+      </div>
+
+      <!-- Skills tab -->
+      <div class="tab-panel" id="tab-skills">
+        <div id="skills-list"></div>
+        <button class="add-btn" onclick="addSkill()">＋ Add Skill</button>
+      </div>
+
+      <!-- Contact tab -->
+      <div class="tab-panel" id="tab-contact">
+        <div class="field-grid">
+          <div class="field-group">
+            <label class="field-label">Section Heading <span class="lang-badge en">EN</span></label>
+            <input class="field-input" type="text" id="contact-heading" oninput="markDirty()">
+          </div>
+          <div class="field-group">
+            <label class="field-label">Section Heading <span class="lang-badge ur">UR</span></label>
+            <input class="field-input" type="text" id="contact-heading_ur" oninput="markDirty()" dir="rtl">
+          </div>
+          <div class="field-group">
+            <label class="field-label">Message <span class="lang-badge en">EN</span></label>
+            <textarea class="field-textarea" id="contact-message" oninput="markDirty()"></textarea>
+          </div>
+          <div class="field-group">
+            <label class="field-label">Message <span class="lang-badge ur">UR</span></label>
+            <textarea class="field-textarea" id="contact-message_ur" oninput="markDirty()" dir="rtl"></textarea>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Save bar -->
+    <div class="save-bar">
+      <div class="save-bar-left" id="dirty-indicator">No unsaved changes</div>
+      <div class="save-bar-right">
+        <button class="save-main-btn" id="save-btn" onclick="saveData()" disabled>Save & Publish</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Confirm modal -->
+  <div class="modal-overlay" id="modal" style="display:none">
+    <div class="modal-box">
+      <div class="modal-title" id="modal-title">Confirm</div>
+      <div class="modal-body" id="modal-body"></div>
+      <div class="modal-actions">
+        <button class="btn btn-ghost" onclick="closeModal()">Cancel</button>
+        <button class="danger-btn" id="modal-confirm-btn">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="data-inline.js"></script>
+  <script src="config.js"></script>
+  <script src="site.js"></script>
+  <script>
+    /* ── State ── */
+    let ghToken = null;
+    let siteData = null;
+    let isDirty = false;
+    let pendingUploads = {}; // filename -> base64 content (for images to push)
+
+    /* ── Login ── */
+    function attemptLogin() {
+      const token = document.getElementById('inp-token').value.trim();
+      const pass  = document.getElementById('inp-password').value;
+
+      if (!token) {
+        showLoginError('Please enter your GitHub token.');
+        return;
+      }
+      if (pass !== SITE_CONFIG.adminPassword) {
+        showLoginError('Incorrect password.');
+        return;
+      }
+
+      ghToken = token;
+      document.getElementById('login-screen').style.display = 'none';
+      document.getElementById('admin-panel').style.display = 'block';
+      document.getElementById('repo-info').textContent =
+        SITE_CONFIG.github.owner + '/' + SITE_CONFIG.github.repo + ' @ ' + SITE_CONFIG.github.branch;
+      initAdmin();
+    }
+
+    function showLoginError(msg) {
+      const el = document.getElementById('login-error');
+      el.textContent = msg;
+      el.style.display = 'block';
+    }
+
+    // Allow pressing Enter in login fields
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Enter' && document.getElementById('login-screen').style.display !== 'none') {
+        attemptLogin();
+      }
+    });
+
+    /* ── Init ── */
+    async function initAdmin() {
+      setSaveStatus('loading', 'Loading data…');
+      try {
+        const res = await fetch('data.json?v=' + Date.now());
+        siteData = await res.json();
+        populateAll();
+        setSaveStatus('idle', 'All changes saved');
+      } catch (e) {
+        setSaveStatus('error', 'Failed to load data.json');
+      }
+    }
+
+    /* ── Tab switching ── */
+    function switchTab(name) {
+      document.querySelectorAll('.tab-btn').forEach((b,i) => {
+        const tabs = ['meta','about','publications','projects','skills','contact'];
+        b.classList.toggle('active', tabs[i] === name);
+      });
+      document.querySelectorAll('.tab-panel').forEach(p => {
+        p.classList.toggle('active', p.id === 'tab-' + name);
+      });
+    }
+
+    /* ── Dirty tracking ── */
+    function markDirty() {
+      isDirty = true;
+      document.getElementById('dirty-indicator').textContent = 'Unsaved changes';
+      document.getElementById('dirty-indicator').style.color = 'var(--accent-cyan)';
+      document.getElementById('save-btn').disabled = false;
+    }
+
+    /* ── Save status ── */
+    function setSaveStatus(state, msg) {
+      const el = document.getElementById('save-status');
+      el.textContent = msg;
+      el.className = 'save-status ' + (state === 'idle' ? '' : state);
+    }
+
+    /* ── Populate all fields from siteData ── */
+    function populateAll() {
+      // Meta
+      setVal('meta-name',        siteData.meta.name);
+      setVal('meta-name_ur',     siteData.meta.name_ur);
+      setVal('meta-subtitle',    siteData.meta.subtitle);
+      setVal('meta-subtitle_ur', siteData.meta.subtitle_ur);
+      setVal('meta-email',       siteData.meta.email);
+      setVal('meta-linkedin',    siteData.meta.linkedin);
+      setVal('meta-github',      siteData.meta.github);
+      setVal('meta-profilePic',  siteData.meta.profilePic);
+      document.getElementById('meta-profilePic-label').textContent = siteData.meta.profilePic;
+      const prevImg = document.getElementById('meta-pic-preview');
+      prevImg.src = siteData.meta.profilePic;
+      prevImg.onerror = () => { prevImg.src = ''; };
+
+      // About
+      setVal('about-bio',     siteData.about.bio);
+      setVal('about-bio_ur',  siteData.about.bio_ur);
+      setVal('about-labName', siteData.about.labName);
+      setVal('about-labUrl',  siteData.about.labUrl);
+
+      // Contact
+      setVal('contact-heading',    siteData.contact.heading);
+      setVal('contact-heading_ur', siteData.contact.heading_ur);
+      setVal('contact-message',    siteData.contact.message);
+      setVal('contact-message_ur', siteData.contact.message_ur);
+
+      // Publications
+      renderPubsList();
+
+      // Projects
+      renderProjsList();
+
+      // Skills
+      renderSkillsList();
+    }
+
+    function setVal(id, val) {
+      const el = document.getElementById(id);
+      if (el) el.value = val || '';
+    }
+
+    /* ── Collect data from fields ── */
+    function collectData() {
+      const d = JSON.parse(JSON.stringify(siteData)); // deep clone base
+
+      d.meta.name        = getVal('meta-name');
+      d.meta.name_ur     = getVal('meta-name_ur');
+      d.meta.subtitle    = getVal('meta-subtitle');
+      d.meta.subtitle_ur = getVal('meta-subtitle_ur');
+      d.meta.email       = getVal('meta-email');
+      d.meta.linkedin    = getVal('meta-linkedin');
+      d.meta.github      = getVal('meta-github');
+      d.meta.profilePic  = getVal('meta-profilePic');
+
+      d.about.bio     = getVal('about-bio');
+      d.about.bio_ur  = getVal('about-bio_ur');
+      d.about.labName = getVal('about-labName');
+      d.about.labUrl  = getVal('about-labUrl');
+
+      d.contact.heading    = getVal('contact-heading');
+      d.contact.heading_ur = getVal('contact-heading_ur');
+      d.contact.message    = getVal('contact-message');
+      d.contact.message_ur = getVal('contact-message_ur');
+
+      // Publications — read from DOM
+      d.publications = collectPublications();
+
+      // Projects — read from DOM
+      d.projects = collectProjects();
+
+      // Skills — read from DOM
+      d.skills = collectSkills();
+
+      return d;
+    }
+
+    function getVal(id) {
+      const el = document.getElementById(id);
+      return el ? el.value.trim() : '';
+    }
+
+    /* ── Publications editor ── */
+    function renderPubsList() {
+      const container = document.getElementById('pubs-list');
+      container.innerHTML = siteData.publications.map((p,i) => buildPubCard(p, i)).join('');
+    }
+
+    function buildPubCard(p, i) {
+      const safeId = `pub-editor-${i}`;
+      return `
+        <div class="editor-card" id="${safeId}">
+          <div class="editor-card-header" onclick="toggleCard('${safeId}')">
+            <div class="editor-card-label">${escHtml(p.title || 'Untitled Publication')}</div>
+            <div class="editor-card-sublabel">${p.year || ''}</div>
+            <button class="danger-btn" style="margin-left:8px" onclick="event.stopPropagation();confirmDeletePub(${i})">Delete</button>
+            <span class="editor-card-toggle">▼</span>
+          </div>
+          <div class="editor-card-body">
+            <div class="field-grid">
+              <div class="field-group">
+                <label class="field-label">Title <span class="lang-badge en">EN</span></label>
+                <input class="field-input" type="text" data-pub="${i}" data-field="title" value="${escAttr(p.title)}" oninput="onPubFieldChange(this)">
+              </div>
+              <div class="field-group">
+                <label class="field-label">Title <span class="lang-badge ur">UR</span></label>
+                <input class="field-input" type="text" data-pub="${i}" data-field="title_ur" value="${escAttr(p.title_ur||'')}" oninput="onPubFieldChange(this)" dir="rtl">
+              </div>
+              <div class="field-group">
+                <label class="field-label">Authors <span class="lang-badge en">EN</span></label>
+                <textarea class="field-textarea" data-pub="${i}" data-field="authors" oninput="onPubFieldChange(this)">${escHtml(p.authors||'')}</textarea>
+              </div>
+              <div class="field-group">
+                <label class="field-label">Authors <span class="lang-badge ur">UR</span></label>
+                <textarea class="field-textarea" data-pub="${i}" data-field="authors_ur" oninput="onPubFieldChange(this)" dir="rtl">${escHtml(p.authors_ur||'')}</textarea>
+              </div>
+              <div class="field-group">
+                <label class="field-label">Venue <span class="lang-badge en">EN</span></label>
+                <textarea class="field-textarea" data-pub="${i}" data-field="venue" oninput="onPubFieldChange(this)">${escHtml(p.venue||'')}</textarea>
+              </div>
+              <div class="field-group">
+                <label class="field-label">Venue <span class="lang-badge ur">UR</span></label>
+                <textarea class="field-textarea" data-pub="${i}" data-field="venue_ur" oninput="onPubFieldChange(this)" dir="rtl">${escHtml(p.venue_ur||'')}</textarea>
+              </div>
+              <div class="field-group">
+                <label class="field-label">Abstract <span class="lang-badge en">EN</span></label>
+                <textarea class="field-textarea tall" data-pub="${i}" data-field="abstract" oninput="onPubFieldChange(this)">${escHtml(p.abstract||'')}</textarea>
+              </div>
+              <div class="field-group">
+                <label class="field-label">Abstract <span class="lang-badge ur">UR</span></label>
+                <textarea class="field-textarea tall" data-pub="${i}" data-field="abstract_ur" oninput="onPubFieldChange(this)" dir="rtl">${escHtml(p.abstract_ur||'')}</textarea>
+              </div>
+              <div class="field-group">
+                <label class="field-label">Year</label>
+                <input class="field-input" type="number" data-pub="${i}" data-field="year" value="${escAttr(p.year||'')}" oninput="onPubFieldChange(this)">
+              </div>
+              <div class="field-group">
+                <label class="field-label">DOI URL</label>
+                <input class="field-input" type="url" data-pub="${i}" data-field="doi" value="${escAttr(p.doi||'')}" oninput="onPubFieldChange(this)">
+              </div>
+              <div class="field-group">
+                <label class="field-label">PDF URL</label>
+                <input class="field-input" type="url" data-pub="${i}" data-field="pdf" value="${escAttr(p.pdf||'')}" oninput="onPubFieldChange(this)">
+              </div>
+              <div class="field-group">
+                <label class="field-label">Project URL</label>
+                <input class="field-input" type="url" data-pub="${i}" data-field="project" value="${escAttr(p.project||'')}" oninput="onPubFieldChange(this)">
+              </div>
+              <div class="field-group">
+                <label class="field-label">Tags (comma-separated)</label>
+                <input class="field-input" type="text" data-pub="${i}" data-field="tags" value="${escAttr((p.tags||[]).join(', '))}" oninput="onPubFieldChange(this)">
+              </div>
+            </div>
+            <div class="field-grid full" style="margin-top:10px">
+              <div class="field-group">
+                <label class="field-label">BibTeX</label>
+                <textarea class="field-textarea code" data-pub="${i}" data-field="bibtex" oninput="onPubFieldChange(this)">${escHtml(p.bibtex||'')}</textarea>
+              </div>
+            </div>
+          </div>
+        </div>`;
+    }
+
+    function onPubFieldChange(el) {
+      const i = parseInt(el.dataset.pub);
+      const field = el.dataset.field;
+      let val = el.value;
+      if (field === 'tags') {
+        siteData.publications[i][field] = val.split(',').map(s => s.trim()).filter(Boolean);
+      } else if (field === 'year') {
+        siteData.publications[i][field] = parseInt(val) || val;
+      } else {
+        siteData.publications[i][field] = val;
+      }
+      // Update card label
+      const card = el.closest('.editor-card');
+      if (card && field === 'title') {
+        card.querySelector('.editor-card-label').textContent = val || 'Untitled Publication';
+      }
+      markDirty();
+    }
+
+    function collectPublications() {
+      return siteData.publications; // already kept in sync via onPubFieldChange
+    }
+
+    function addPublication() {
+      const newPub = {
+        id: 'pub' + Date.now(),
+        title: 'New Publication', title_ur: '',
+        authors: '', authors_ur: '',
+        venue: '', venue_ur: '',
+        year: new Date().getFullYear(),
+        doi: '', pdf: '', project: '',
+        abstract: '', abstract_ur: '',
+        bibtex: '', tags: []
+      };
+      siteData.publications.push(newPub);
+      renderPubsList();
+      // Open the new card
+      const cards = document.querySelectorAll('#pubs-list .editor-card');
+      const last = cards[cards.length - 1];
+      if (last) { last.classList.add('open'); last.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+      markDirty();
+    }
+
+    function confirmDeletePub(i) {
+      showModal(
+        'Delete Publication',
+        `Are you sure you want to delete "${siteData.publications[i].title}"? This cannot be undone.`,
+        () => {
+          siteData.publications.splice(i, 1);
+          renderPubsList();
+          markDirty();
+        }
+      );
+    }
+
+    /* ── Projects editor ── */
+    function renderProjsList() {
+      const container = document.getElementById('projs-list');
+      container.innerHTML = siteData.projects.map((p,i) => buildProjCard(p, i)).join('');
+    }
+
+    function buildProjCard(p, i) {
+      const safeId = `proj-editor-${i}`;
+      // Build related pub options
+      const pubOptions = siteData.publications.map(pub =>
+        `<option value="${escAttr(pub.id)}" ${pub.id === p.relatedPub ? 'selected' : ''}>${escHtml(pub.title)}</option>`
+      ).join('');
+
+      // Image preview
+      const imgSrc = p.image || '';
+      const imgStyle = imgSrc ? '' : 'style="opacity:0.3"';
+
+      return `
+        <div class="editor-card" id="${safeId}">
+          <div class="editor-card-header" onclick="toggleCard('${safeId}')">
+            <div class="editor-card-label">${escHtml(p.title || 'Untitled Project')}</div>
+            <button class="danger-btn" style="margin-left:8px" onclick="event.stopPropagation();confirmDeleteProj(${i})">Delete</button>
+            <span class="editor-card-toggle">▼</span>
+          </div>
+          <div class="editor-card-body">
+            <div class="field-grid">
+              <div class="field-group">
+                <label class="field-label">Title <span class="lang-badge en">EN</span></label>
+                <input class="field-input" type="text" data-proj="${i}" data-field="title" value="${escAttr(p.title)}" oninput="onProjFieldChange(this)">
+              </div>
+              <div class="field-group">
+                <label class="field-label">Title <span class="lang-badge ur">UR</span></label>
+                <input class="field-input" type="text" data-proj="${i}" data-field="title_ur" value="${escAttr(p.title_ur||'')}" oninput="onProjFieldChange(this)" dir="rtl">
+              </div>
+              <div class="field-group">
+                <label class="field-label">Description <span class="lang-badge en">EN</span></label>
+                <textarea class="field-textarea tall" data-proj="${i}" data-field="description" oninput="onProjFieldChange(this)">${escHtml(p.description||'')}</textarea>
+              </div>
+              <div class="field-group">
+                <label class="field-label">Description <span class="lang-badge ur">UR</span></label>
+                <textarea class="field-textarea tall" data-proj="${i}" data-field="description_ur" oninput="onProjFieldChange(this)" dir="rtl">${escHtml(p.description_ur||'')}</textarea>
+              </div>
+              <div class="field-group">
+                <label class="field-label">Tags <span class="lang-badge en">EN</span> (comma-separated)</label>
+                <input class="field-input" type="text" data-proj="${i}" data-field="tags" value="${escAttr((p.tags||[]).join(', '))}" oninput="onProjFieldChange(this)">
+              </div>
+              <div class="field-group">
+                <label class="field-label">Tags <span class="lang-badge ur">UR</span> (comma-separated)</label>
+                <input class="field-input" type="text" data-proj="${i}" data-field="tags_ur" value="${escAttr((p.tags_ur||[]).join(', '))}" oninput="onProjFieldChange(this)" dir="rtl">
+              </div>
+              <div class="field-group">
+                <label class="field-label">YouTube Embed URL</label>
+                <input class="field-input" type="url" data-proj="${i}" data-field="videoUrl" value="${escAttr(p.videoUrl||'')}" oninput="onProjFieldChange(this)" placeholder="https://www.youtube.com/embed/...">
+              </div>
+              <div class="field-group">
+                <label class="field-label">Related Publication</label>
+                <select class="field-input" data-proj="${i}" data-field="relatedPub" onchange="onProjFieldChange(this)">
+                  <option value="">— None —</option>
+                  ${pubOptions}
+                </select>
+              </div>
+            </div>
+
+            <div style="margin-top:18px">
+              <label class="field-label">Project Image (optional, shown if no video)</label>
+              <div class="image-upload-row">
+                <img id="proj-img-preview-${i}" class="image-preview" src="${escHtml(imgSrc)}" alt="" ${imgStyle}>
+                <div class="file-input-wrap">
+                  <input class="file-input" type="file" accept="image/*"
+                    onchange="handleImageUpload(this, 'proj-img-preview-${i}', null, false, ${i})">
+                  ${imgSrc ? `<button class="danger-btn" onclick="confirmRemoveProjImage(${i})">Remove image from repo</button>` : '<div class="form-hint">No image set.</div>'}
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>`;
+    }
+
+    function onProjFieldChange(el) {
+      const i = parseInt(el.dataset.proj);
+      const field = el.dataset.field;
+      let val = el.value;
+      if (field === 'tags' || field === 'tags_ur') {
+        siteData.projects[i][field] = val.split(',').map(s => s.trim()).filter(Boolean);
+      } else {
+        siteData.projects[i][field] = val;
+      }
+      const card = el.closest('.editor-card');
+      if (card && field === 'title') {
+        card.querySelector('.editor-card-label').textContent = val || 'Untitled Project';
+      }
+      markDirty();
+    }
+
+    function collectProjects() {
+      return siteData.projects;
+    }
+
+    function addProject() {
+      const newProj = {
+        id: 'proj' + Date.now(),
+        title: 'New Project', title_ur: '',
+        description: '', description_ur: '',
+        videoUrl: '', image: '',
+        tags: [], tags_ur: [],
+        relatedPub: ''
+      };
+      siteData.projects.push(newProj);
+      renderProjsList();
+      const cards = document.querySelectorAll('#projs-list .editor-card');
+      const last = cards[cards.length - 1];
+      if (last) { last.classList.add('open'); last.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+      markDirty();
+    }
+
+    function confirmDeleteProj(i) {
+      showModal(
+        'Delete Project',
+        `Are you sure you want to delete "${siteData.projects[i].title}"?`,
+        () => {
+          siteData.projects.splice(i, 1);
+          renderProjsList();
+          markDirty();
+        }
+      );
+    }
+
+    function confirmRemoveProjImage(i) {
+      const filename = siteData.projects[i].image;
+      showModal(
+        'Remove Image from Repo',
+        `This will delete "${filename}" from your GitHub repository and remove it from this project. Are you sure?`,
+        async () => {
+          await deleteFileFromRepo(filename);
+          siteData.projects[i].image = '';
+          renderProjsList();
+          markDirty();
+        }
+      );
+    }
+
+    /* ── Skills editor ── */
+    function renderSkillsList() {
+      const container = document.getElementById('skills-list');
+      container.innerHTML = siteData.skills.map((s,i) => `
+        <div class="editor-card" style="padding:0">
+          <div style="display:flex;align-items:center;gap:10px;padding:12px 16px">
+            <div style="flex:1;display:grid;grid-template-columns:1fr 1fr;gap:10px">
+              <input class="field-input" type="text" placeholder="Skill (EN)" value="${escAttr(s.name||'')}"
+                data-skill="${i}" data-field="name" oninput="onSkillChange(this)">
+              <input class="field-input" type="text" placeholder="مہارت (UR)" value="${escAttr(s.name_ur||'')}"
+                data-skill="${i}" data-field="name_ur" oninput="onSkillChange(this)" dir="rtl">
+            </div>
+            <button class="danger-btn" onclick="confirmDeleteSkill(${i})">✕</button>
+          </div>
+        </div>`).join('');
+    }
+
+    function onSkillChange(el) {
+      const i = parseInt(el.dataset.skill);
+      siteData.skills[i][el.dataset.field] = el.value;
+      markDirty();
+    }
+
+    function collectSkills() { return siteData.skills; }
+
+    function addSkill() {
+      siteData.skills.push({ name: '', name_ur: '' });
+      renderSkillsList();
+      markDirty();
+    }
+
+    function confirmDeleteSkill(i) {
+      showModal(
+        'Delete Skill',
+        `Remove "${siteData.skills[i].name}" from your skills list?`,
+        () => { siteData.skills.splice(i, 1); renderSkillsList(); markDirty(); }
+      );
+    }
+
+    /* ── Card toggle ── */
+    function toggleCard(id) {
+      document.getElementById(id).classList.toggle('open');
+    }
+
+    /* ── Image handling ── */
+    function handleImageUpload(input, previewId, hiddenId, isProfile, projIndex) {
+      const file = input.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        const base64 = e.target.result.split(',')[1];
+        const filename = file.name;
+
+        // Queue upload
+        pendingUploads[filename] = { base64, contentType: file.type };
+
+        // Update preview
+        const preview = document.getElementById(previewId);
+        if (preview) preview.src = e.target.result;
+
+        // Update data
+        if (hiddenId) {
+          document.getElementById(hiddenId).value = filename;
+          const labelEl = document.getElementById(hiddenId + '-label');
+          if (labelEl) labelEl.textContent = filename;
+        }
+        if (projIndex !== undefined) {
+          siteData.projects[projIndex].image = filename;
+        }
+
+        markDirty();
+      };
+      reader.readAsDataURL(file);
+    }
+
+    /* ── GitHub API ── */
+    async function getFileSha(path) {
+      const { owner, repo, branch } = SITE_CONFIG.github;
+      const url = `https://api.github.com/repos/${owner}/${repo}/contents/${path}?ref=${branch}`;
+      const res = await fetch(url, { headers: { Authorization: `token ${ghToken}` } });
+      if (!res.ok) return null;
+      const json = await res.json();
+      return json.sha;
+    }
+
+    async function pushFile(path, content, message, isBinary = false) {
+      const { owner, repo, branch } = SITE_CONFIG.github;
+      const url = `https://api.github.com/repos/${owner}/${repo}/contents/${path}`;
+      const sha = await getFileSha(path);
+      const body = {
+        message,
+        content: isBinary ? content : btoa(unescape(encodeURIComponent(content))),
+        branch
+      };
+      if (sha) body.sha = sha;
+      const res = await fetch(url, {
+        method: 'PUT',
+        headers: {
+          Authorization: `token ${ghToken}`,
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify(body)
+      });
+      if (!res.ok) {
+        const err = await res.json();
+        throw new Error(err.message || 'GitHub push failed');
+      }
+    }
+
+    async function deleteFileFromRepo(path) {
+      const { owner, repo, branch } = SITE_CONFIG.github;
+      const url = `https://api.github.com/repos/${owner}/${repo}/contents/${path}`;
+      const sha = await getFileSha(path);
+      if (!sha) return; // Already gone
+      const res = await fetch(url, {
+        method: 'DELETE',
+        headers: {
+          Authorization: `token ${ghToken}`,
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({ message: `Remove image: ${path}`, sha, branch })
+      });
+      if (!res.ok) {
+        const err = await res.json();
+        throw new Error(err.message || 'Delete failed');
+      }
+    }
+
+    /* ── Save & publish ── */
+    async function saveData() {
+      const btn = document.getElementById('save-btn');
+      btn.disabled = true;
+      setSaveStatus('saving', 'Saving…');
+
+      try {
+        const newData = collectData();
+        const json = JSON.stringify(newData, null, 2);
+
+        // Upload any pending images first
+        for (const [filename, { base64 }] of Object.entries(pendingUploads)) {
+          setSaveStatus('saving', `Uploading ${filename}…`);
+          await pushFile(filename, base64, `Upload image: ${filename}`, true);
+        }
+        pendingUploads = {};
+
+        // Push data.json
+        setSaveStatus('saving', 'Publishing data.json…');
+        await pushFile(SITE_CONFIG.github.dataFile, json, 'Update site content via admin panel');
+
+        // Push data-inline.js (so site works on file:// and as fallback)
+        setSaveStatus('saving', 'Publishing data-inline.js…');
+        const inlineJs = [
+          '// Auto-generated from data.json — do not edit manually.',
+          '// Re-generate via the admin panel Save & Publish action.',
+          'const INLINE_SITE_DATA = ',
+          json,
+          ';'
+        ].join('\n');
+        await pushFile('data-inline.js', inlineJs, 'Update inline data bundle');
+
+        // Update local state
+        siteData = newData;
+        isDirty = false;
+        document.getElementById('dirty-indicator').textContent = 'No unsaved changes';
+        document.getElementById('dirty-indicator').style.color = '';
+        setSaveStatus('saved', '✓ Published to GitHub');
+        setTimeout(() => setSaveStatus('idle', 'All changes saved'), 3000);
+      } catch (e) {
+        setSaveStatus('error', '✗ Error: ' + e.message);
+        btn.disabled = false;
+      }
+    }
+
+    /* ── Modal ── */
+    let _modalCallback = null;
+    function showModal(title, body, onConfirm) {
+      document.getElementById('modal-title').textContent = title;
+      document.getElementById('modal-body').textContent = body;
+      _modalCallback = onConfirm;
+      document.getElementById('modal-confirm-btn').onclick = () => {
+        closeModal();
+        if (_modalCallback) _modalCallback();
+      };
+      document.getElementById('modal').style.display = 'flex';
+    }
+    function closeModal() {
+      document.getElementById('modal').style.display = 'none';
+      _modalCallback = null;
+    }
+
+    /* ── Helpers ── */
+    function escAttr(s) {
+      return String(s || '')
+        .replace(/&/g,'&amp;').replace(/"/g,'&quot;')
+        .replace(/</g,'&lt;').replace(/>/g,'&gt;');
+    }
+
+    // Warn before closing with unsaved changes
+    window.addEventListener('beforeunload', e => {
+      if (isDirty) {
+        e.preventDefault();
+        e.returnValue = '';
+      }
+    });
+  </script>
+</body>
+</html>
