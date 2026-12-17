@@ -1,793 +1,293 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Abbas Khawaja</title>
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Abbas Khawaja</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* ── Hero ── */
+    .hero {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      padding: 20px 0 70px;
+    }
 
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background: linear-gradient(135deg, #0a0e27 0%, #0d3a2e 25%, #1a1f3a 50%, #2d1b3d 75%, #1a0d2e 100%);
-            color: #e0e0e0;
-            line-height: 1.6;
-            overflow-x: hidden;
-        }
+    .hero-avatar {
+      width: 160px; height: 160px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid rgba(100,200,255,0.4);
+      box-shadow: 0 0 40px rgba(100,200,255,0.2);
+      margin-bottom: 28px;
+      animation: glow 4s ease-in-out infinite;
+      transition: transform 0.3s;
+    }
+    .hero-avatar:hover { transform: scale(1.05); }
 
-        .grid-bg {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background-image: 
-                linear-gradient(rgba(100, 200, 255, 0.03) 1px, transparent 1px),
-                linear-gradient(90deg, rgba(100, 200, 255, 0.03) 1px, transparent 1px);
-            background-size: 50px 50px;
-            pointer-events: none;
-            z-index: 0;
-        }
+    .hero-name {
+      font-size: clamp(2.4em, 6vw, 4em);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+      margin-bottom: 10px;
+      padding-bottom: 4px;
+    }
 
-        .container {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 20px;
-            position: relative;
-            z-index: 1;
-        }
+    .hero-sub {
+      font-size: 1.15em;
+      color: var(--accent-cyan);
+      margin-bottom: 36px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+    }
 
-        header {
-            text-align: center;
-            padding: 80px 20px 60px;
-            position: relative;
-        }
+    .hero-cta {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
 
-        h1 {
-            font-size: 3.5em;
-            margin-bottom: 10px;
-            background: linear-gradient(135deg, #64c8ff, #14b8a6, #a855f7, #ec4899);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-            animation: glow 3s ease-in-out infinite;
-            line-height: 1.3;
-            padding-bottom: 10px;
-        }
+    /* ── Home sections ── */
+    .home-section {
+      margin-bottom: 70px;
+    }
 
-        @keyframes glow {
-            0%, 100% { filter: brightness(1); }
-            50% { filter: brightness(1.3); }
-        }
+    .home-section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 28px;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
 
-        .subtitle {
-            font-size: 1.5em;
-            color: #64c8ff;
-            margin-bottom: 30px;
-        }
+    /* ── Publications list (home, compact) ── */
+    .pub-compact {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
 
-        nav {
-            display: flex;
-            justify-content: center;
-            gap: 30px;
-            flex-wrap: wrap;
-            margin-bottom: 60px;
-        }
+    .pub-compact-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+      padding: 18px 22px;
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      cursor: pointer;
+      text-decoration: none;
+      color: inherit;
+      transition: all 0.22s;
+    }
+    .pub-compact-item:hover {
+      border-color: rgba(100,200,255,0.3);
+      background: var(--card-hover);
+      transform: translateX(4px);
+    }
 
-        nav a {
-            color: #e0e0e0;
-            text-decoration: none;
-            padding: 10px 20px;
-            border: 2px solid rgba(100, 200, 255, 0.3);
-            border-radius: 25px;
-            transition: all 0.3s;
-            background: rgba(100, 200, 255, 0.05);
-        }
+    .pub-year-badge {
+      font-family: var(--font-mono);
+      font-size: 0.78em;
+      color: var(--accent-purple);
+      background: rgba(168,85,247,0.1);
+      border: 1px solid rgba(168,85,247,0.25);
+      border-radius: 8px;
+      padding: 3px 9px;
+      white-space: nowrap;
+      flex-shrink: 0;
+      margin-top: 3px;
+    }
 
-        nav a:hover {
-            border-color: #64c8ff;
-            background: rgba(100, 200, 255, 0.15);
-            transform: translateY(-2px);
-            box-shadow: 0 5px 20px rgba(100, 200, 255, 0.3);
-        }
+    .pub-compact-title {
+      font-weight: 700;
+      font-size: 0.97em;
+      color: var(--text-primary);
+      line-height: 1.4;
+      margin-bottom: 5px;
+    }
 
-        section {
-            margin-bottom: 80px;
-            padding: 40px;
-            background: rgba(255, 255, 255, 0.03);
-            border-radius: 20px;
-            backdrop-filter: blur(10px);
-            border: 1px solid rgba(100, 200, 255, 0.1);
-            transition: transform 0.3s, box-shadow 0.3s;
-        }
+    .pub-compact-venue {
+      font-size: 0.82em;
+      color: var(--text-muted);
+      font-style: italic;
+    }
 
-        section:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 10px 40px rgba(100, 200, 255, 0.2);
-        }
+    .pub-arrow {
+      margin-left: auto;
+      flex-shrink: 0;
+      color: var(--text-muted);
+      font-size: 1.1em;
+      align-self: center;
+      transition: transform 0.2s;
+    }
+    .pub-compact-item:hover .pub-arrow { transform: translateX(4px); color: var(--accent-cyan); }
 
-        h2 {
-            font-size: 2.5em;
-            margin-bottom: 30px;
-            color: #64c8ff;
-            display: flex;
-            align-items: center;
-            gap: 15px;
-        }
+    /* ── Project grid (home, compact) ── */
+    .proj-grid-home {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 18px;
+    }
 
-        h2::before {
-            content: '';
-            width: 6px;
-            height: 40px;
-            background: linear-gradient(135deg, #14b8a6, #64c8ff, #a855f7);
-            border-radius: 3px;
-        }
+    .proj-card-home {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      cursor: pointer;
+      text-decoration: none;
+      color: inherit;
+      display: block;
+      transition: all 0.22s;
+    }
+    .proj-card-home:hover {
+      border-color: rgba(168,85,247,0.4);
+      background: rgba(168,85,247,0.05);
+      transform: translateY(-4px);
+      box-shadow: 0 10px 30px rgba(168,85,247,0.12);
+    }
 
-        .flag-container {
-            position: fixed;
-            top: 20px;
-            right: 20px;
-            display: flex;
-            gap: 10px;
-            z-index: 100;
-        }
+    .proj-card-home h3 {
+      font-size: 1.02em;
+      font-weight: 700;
+      color: var(--accent-purple);
+      margin-bottom: 10px;
+    }
 
-        .flag {
-            width: 60px;
-            height: 40px;
-            background-size: cover;
-            background-position: center;
-            border-radius: 5px;
-            box-shadow: 0 0 15px rgba(100, 200, 255, 0.4);
-            cursor: pointer;
-            transition: transform 0.2s ease, box-shadow 0.2s ease;
-        }
+    .proj-card-home p {
+      font-size: 0.83em;
+      color: var(--text-muted);
+      line-height: 1.55;
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
 
-        .flag:hover {
-            transform: scale(1.05);
-            box-shadow: 0 0 25px rgba(100, 200, 255, 0.7);
-        }
+    /* ── Skills strip ── */
+    .skills-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
 
-        .flag-pakistan {
-            background-image: url('FlagofPakistan.png');
-        }
-
-        .flag-usa {
-            background-image: url('FlagofAmerica.png');
-        }
-
-        .project-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 30px;
-            margin-top: 30px;
-        }
-
-        .project-card {
-            background: rgba(100, 200, 255, 0.05);
-            padding: 30px;
-            border-radius: 15px;
-            border: 2px solid rgba(100, 200, 255, 0.2);
-            transition: all 0.3s;
-            cursor: pointer;
-        }
-
-        .project-card:hover {
-            border-color: #64c8ff;
-            transform: scale(1.05);
-            box-shadow: 0 10px 30px rgba(100, 200, 255, 0.3);
-        }
-
-        .project-card h3 {
-            color: #a855f7;
-            margin-bottom: 15px;
-            font-size: 1.5em;
-        }
-
-        .project-card p {
-            color: #b0b0b0;
-            margin-bottom: 15px;
-        }
-
-        .tech-tag {
-            display: inline-block;
-            padding: 5px 12px;
-            background: rgba(168, 85, 247, 0.2);
-            border: 1px solid rgba(168, 85, 247, 0.4);
-            border-radius: 15px;
-            font-size: 0.85em;
-            margin: 5px 5px 0 0;
-            color: #c4b5fd;
-        }
-
-        .skills-container {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 15px;
-            margin-top: 20px;
-        }
-
-        .skill-badge {
-            padding: 12px 24px;
-            background: linear-gradient(135deg, rgba(100, 200, 255, 0.1), rgba(168, 85, 247, 0.1));
-            border: 2px solid rgba(100, 200, 255, 0.3);
-            border-radius: 25px;
-            font-size: 1.1em;
-            transition: all 0.3s;
-        }
-
-        .skill-badge:hover {
-            background: linear-gradient(135deg, rgba(100, 200, 255, 0.2), rgba(20, 184, 166, 0.2));
-            border-color: #14b8a6;
-            transform: translateY(-3px);
-        }
-
-        .contact-links {
-            display: flex;
-            justify-content: center;
-            gap: 30px;
-            flex-wrap: wrap;
-            margin-top: 30px;
-        }
-
-        .contact-btn {
-            padding: 15px 35px;
-            background: linear-gradient(135deg, #14b8a6, #64c8ff, #a855f7);
-            color: white;
-            text-decoration: none;
-            border-radius: 30px;
-            font-weight: bold;
-            transition: all 0.3s;
-            box-shadow: 0 5px 20px rgba(20, 184, 166, 0.4);
-        }
-
-        .contact-btn:hover {
-            transform: translateY(-3px) scale(1.05);
-            box-shadow: 0 8px 30px rgba(20, 184, 166, 0.6);
-        }
-
-        .publication {
-            background: rgba(100, 200, 255, 0.05);
-            padding: 25px;
-            border-radius: 12px;
-            border-left: 4px solid rgba(168, 85, 247, 0.5);
-            margin-bottom: 25px;
-            transition: all 0.3s;
-        }
-
-        .publication:hover {
-            background: rgba(100, 200, 255, 0.08);
-            border-left-color: #a855f7;
-            transform: translateX(5px);
-        }
-
-        .publication h3 {
-            color: #64c8ff;
-            margin-bottom: 8px;
-            font-size: 1.3em;
-        }
-
-        .publication .authors {
-            color: #b0b0b0;
-            margin-bottom: 5px;
-            font-size: 0.95em;
-        }
-
-        .publication .venue {
-            color: #a855f7;
-            font-style: italic;
-            margin-bottom: 15px;
-        }
-
-        .publication-links {
-            display: flex;
-            gap: 10px;
-            flex-wrap: wrap;
-            margin-top: 15px;
-            margin-bottom: 10px;
-        }
-        .pub-link {
-            background: linear-gradient(135deg, rgba(100, 200, 255, 0.15), rgba(168, 85, 247, 0.15));
-            border: 2px solid rgba(100, 200, 255, 0.3);
-            color: #64c8ff;
-            padding: 6px 16px;
-            border-radius: 18px;
-            text-decoration: none;
-            font-size: 0.85em;
-            transition: all 0.3s;
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-        }
-        .pub-link:hover {
-            background: linear-gradient(135deg, rgba(100, 200, 255, 0.25), rgba(168, 85, 247, 0.25));
-            border-color: #64c8ff;
-            transform: translateY(-2px);
-            box-shadow: 0 4px 12px rgba(100, 200, 255, 0.3);
-        }
-        .pub-link.doi { border-color: rgba(236, 72, 153, 0.4); color: #ec4899; }
-        .pub-link.doi:hover { border-color: #ec4899; }
-        
-        .pub-link.project { border-color: rgba(168, 85, 247, 0.4); color: #a855f7; }
-        .pub-link.project:hover { border-color: #a855f7; }
-        .pub-link.pdf { border-color: rgba(34, 197, 94, 0.4); color: #86efac; }
-        .pub-link.pdf:hover { border-color: #86efac; }
-
-        .bibtex-btn {
-            background: linear-gradient(135deg, rgba(100, 200, 255, 0.2), rgba(168, 85, 247, 0.2));
-            border: 2px solid rgba(100, 200, 255, 0.4);
-            color: #64c8ff;
-            padding: 8px 20px;
-            border-radius: 20px;
-            cursor: pointer;
-            font-size: 0.9em;
-            transition: all 0.3s;
-            display: inline-block;
-            margin-top: 10px;
-        }
-
-        .bibtex-btn:hover {
-            background: linear-gradient(135deg, rgba(100, 200, 255, 0.3), rgba(168, 85, 247, 0.3));
-            border-color: #64c8ff;
-            transform: translateY(-2px);
-        }
-
-        .bibtex-container {
-            max-height: 0;
-            overflow: hidden;
-            transition: max-height 0.3s ease;
-            margin-top: 15px;
-        }
-
-        .bibtex-container.active {
-            max-height: 500px;
-        }
-
-        .bibtex-code {
-            background: rgba(0, 0, 0, 0.4);
-            padding: 15px;
-            border-radius: 8px;
-            border: 1px solid rgba(100, 200, 255, 0.2);
-            position: relative;
-            font-family: 'Courier New', monospace;
-            font-size: 0.85em;
-            color: #b0b0b0;
-            white-space: pre-wrap;
-            word-wrap: break-word;
-        }
-
-        .copy-btn {
-            position: absolute;
-            top: 10px;
-            right: 10px;
-            background: rgba(100, 200, 255, 0.3);
-            border: 1px solid rgba(100, 200, 255, 0.5);
-            color: #64c8ff;
-            padding: 5px 12px;
-            border-radius: 5px;
-            cursor: pointer;
-            font-size: 0.8em;
-            transition: all 0.2s;
-        }
-
-        .copy-btn:hover {
-            background: rgba(100, 200, 255, 0.5);
-            transform: scale(1.05);
-        }
-
-        .copy-btn.copied {
-            background: rgba(34, 197, 94, 0.5);
-            border-color: rgba(34, 197, 94, 0.7);
-            color: #86efac;
-        }
-
-        .video-container {
-            margin-top: 15px;
-            border-radius: 10px;
-            overflow: hidden;
-            box-shadow: 0 0 20px rgba(100, 200, 255, 0.2);
-        }
-
-        .profile-pic {
-            width: 200px;
-            height: 200px;
-            border-radius: 50%;
-            object-fit: cover;
-            border: 4px solid rgba(100, 200, 255, 0.5);
-            box-shadow: 0 0 25px rgba(100, 200, 255, 0.3);
-            margin-bottom: 25px;
-            transition: all 0.3s ease;
-        }
-
-        .profile-pic:hover {
-            transform: scale(1.05);
-            box-shadow: 0 0 35px rgba(100, 200, 255, 0.5);
-        }
-
-        footer {
-            text-align: center;
-            padding: 40px 20px;
-            color: #808080;
-            border-top: 1px solid rgba(100, 200, 255, 0.1);
-            margin-top: 60px;
-        }
-
-        a {
-            color: #00bfff;
-            text-shadow: 0 0 5px #00bfff;
-        }
-
-        @media (max-width: 768px) {
-            h1 { font-size: 2.5em; }
-            h2 { font-size: 2em; }
-            section { padding: 25px; }
-            .project-grid { grid-template-columns: 1fr; }
-        }
-    </style>
-    <link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu&display=swap" rel="stylesheet">
+    .skill-pill {
+      padding: 8px 20px;
+      border-radius: 25px;
+      background: linear-gradient(135deg, rgba(100,200,255,0.07), rgba(168,85,247,0.07));
+      border: 1px solid rgba(100,200,255,0.18);
+      font-size: 0.88em;
+      font-weight: 600;
+      transition: all 0.2s;
+      color: var(--text-primary);
+    }
+    .skill-pill:hover {
+      background: linear-gradient(135deg, rgba(100,200,255,0.14), rgba(20,184,166,0.14));
+      border-color: var(--accent-teal);
+      transform: translateY(-2px);
+    }
+  </style>
 </head>
 <body>
-    <div class="grid-bg"></div>
-    <div class="flag-container">
-        <div class="flag flag-pakistan" id="flag-pakistan" title="Urdu"></div>
-        <div class="flag flag-usa" id="flag-usa" title="English"></div>
-    </div>
-    
-    <div class="container">
-        <header>
-            <img src="AbbasProfilePic.jpg" alt="Abbas Khawaja Profile Picture" class="profile-pic">
-            <h1>Abbas Khawaja</h1>
-            <p class="subtitle">VR & Haptics Researcher</p>
-            <nav>
-                <a href="#about">About</a>
-                <a href="#research">Research</a>
-                <a href="#publications">Publications</a>
-                <a href="#skills">Skills</a>
-                <a href="#contact">Contact</a>
-            </nav>
-            <div style="margin-top: 20px;">
-                <button id="toggle-lang" 
-                    style="padding: 10px 20px; border-radius: 20px; border: none; cursor: pointer;
-                    background: linear-gradient(135deg, #64c8ff, #14b8a6); color: white; font-weight: bold;">
-                    🇺🇸 English / 🇵🇰 اردو
-                </button>
+  <div id="nav-mount"></div>
+  <div id="root" class="page-wrap"></div>
+  <footer class="site-footer">
+    <p id="footer-copy">&copy; 2026 Abbas Khawaja. All rights reserved.</p>
+  </footer>
+
+  <script src="data-inline.js"></script>
+  <script src="config.js"></script>
+  <script src="site.js"></script>
+  <script>
+    async function renderPage() {
+      const data = await loadData();
+      const isUr = Lang.isUrdu();
+      const m = data.meta;
+      const about = data.about;
+
+      // Nav
+      document.getElementById('nav-mount').innerHTML = buildNav('index.html');
+      document.getElementById('nav-mount')
+        .querySelector('#lang-toggle')
+        .onclick = () => { Lang.toggle(); renderPage(); };
+
+      // Hero
+      const heroHtml = `
+        <section class="hero">
+          <img class="hero-avatar" src="${escHtml(m.profilePic)}" alt="${escHtml(isUr ? m.name_ur : m.name)}">
+          <h1 class="hero-name gradient-text">${escHtml(isUr ? m.name_ur : m.name)}</h1>
+          <p class="hero-sub">${escHtml(isUr ? m.subtitle_ur : m.subtitle)}</p>
+          <div class="hero-cta">
+            <a href="about.html" class="btn btn-primary">${isUr ? 'میرے بارے میں' : 'About Me'}</a>
+            <a href="contact.html" class="btn btn-outline">${isUr ? 'رابطہ کریں' : 'Get in Touch'}</a>
+          </div>
+        </section>`;
+
+      // Publications (compact, all)
+      const pubsHtml = data.publications.map(p => {
+        const title = isUr ? (p.title_ur || p.title) : p.title;
+        const venue = isUr ? (p.venue_ur || p.venue) : p.venue;
+        return `
+          <a class="pub-compact-item" href="publications.html#${escHtml(p.id)}">
+            <span class="pub-year-badge">${p.year}</span>
+            <div>
+              <div class="pub-compact-title">${escHtml(title)}</div>
+              <div class="pub-compact-venue">${escHtml(venue)}</div>
             </div>
-        </header>
+            <span class="pub-arrow">→</span>
+          </a>`;
+      }).join('');
 
-        <section id="about">
-            <h2>About Me</h2>
-            <p>I’m a Computer Science Student at the University of Texas at Dallas (UTD) and an Undergraduate Research Assistant in the UTD <a href="https://mi-lab.io/" target="_blank">Multimodal Interaction (MI) Lab</a>. I am an aspiring PhD Student and have strong experience in Game Development through my Research in Virtual Reality (VR) and Video Game Projects.</p>
-        </section>
+      // Projects (compact grid, all)
+      const projsHtml = data.projects.map(p => {
+        const title = isUr ? (p.title_ur || p.title) : p.title;
+        const desc  = isUr ? (p.description_ur || p.description) : p.description;
+        return `
+          <a class="proj-card-home" href="research.html#${escHtml(p.id)}">
+            <h3>${escHtml(title)}</h3>
+            <p>${escHtml(desc)}</p>
+          </a>`;
+      }).join('');
 
-        <section id="publications">
-            <h2>Publications</h2>
+      // Skills
+      const skillsHtml = data.skills.map(s => {
+        const name = isUr ? (s.name_ur || s.name) : s.name;
+        return `<span class="skill-pill">${escHtml(name)}</span>`;
+      }).join('');
 
-            <div class="publication">
-                <h3>Understanding Latency Sensitivity in Thermal and Tactile Feedback for Multimodal Haptics in VR</h3>
-                <p class="authors">Ayush Bhardwaj, Ashish Pratap, <b>Abbas Khawaja</b>, Yatharth Singhal, Hyunjae Gil, Jin Ryong Kim</p>
-                <p class="venue">Proceedings of the 2025 31st ACM Symposium on Virtual Reality Software and Technology (VRST '25)</p>
-                <div class="publication-links">
-                    <a href="https://doi.org/10.1145/3756884.3766050" class="pub-link doi" target="_blank">
-                        <span>🔗</span> DOI
-                    </a>
-                </div>
-                <button class="bibtex-btn" onclick="toggleBibtex(this)">Show BibTeX</button>
-                <div class="bibtex-container">
-                    <div class="bibtex-code">
-                        <button class="copy-btn" onclick="copyBibtex(this)">Copy</button>
-@inproceedings{10.1145/3756884.3766050,
-author = {Bhardwaj, Ayush and Pratap, Ashish and Khawaja, Abbas and Singhal, Yatharth and Gil, Hyunjae and Kim, Jin Ryong},
-title = {Understanding Latency Sensitivity in Thermal and Tactile Feedback for Multimodal Haptics in VR},
-year = {2025},
-isbn = {9798400721182},
-publisher = {Association for Computing Machinery},
-address = {New York, NY, USA},
-url = {https://doi.org/10.1145/3756884.3766050},
-doi = {10.1145/3756884.3766050},
-abstract = {Low-latency multimodal feedback is essential for maintaining a high-quality user experience in VR; however, unpredictable network conditions can introduce latency that negatively impacts user experience. This work investigates how users perceive multimodal haptic feedback—specifically thermal (hot/cold) and tactile stimuli—and how latency in such feedback affects user experience. We first measured users’ response times for thermal, tactile, and combined thermal-tactile stimuli. Subsequently, we conducted a psychophysical study to identify delay thresholds for each modality by examining temporal congruency between visual and haptic cues. We designed a haptic delay network simulator to emulate a realistic network environment. Results highlighted that combined thermal-tactile feedback has higher latency tolerance than thermal-only feedback, indicating that multimodal integration can buffer the negative effects of latency. Using these thresholds, we designed controlled latency conditions and assessed user experience. Based on our findings, we propose design recommendations for haptic data transmission in networked VR systems.},
-booktitle = {Proceedings of the 2025 31st ACM Symposium on Virtual Reality Software and Technology},
-articleno = {53},
-numpages = {11},
-keywords = {Haptics, Thermal Feedback, Tactile Feedback, Multimodal Latency Tolerance, Visual-Haptic Congruency},
-location = {
-},
-series = {VRST '25}
-}</div>
-                </div>
-            </div>
-            
-            <div class="publication">
-                <h3>UltraEdit: In-Situ Design Environment for Ultrasound Haptization</h3>
-                <p class="authors">Richard Huynh Noeske, Ayush Bhardwaj, <b>Abbas Khawaja</b>, Jin Ryong Kim</p>
-                <p class="venue">Proceedings of the 38th Annual ACM Symposium on User Interface Software and Technology (UIST '25)</p>
-                <div class="publication-links">
-                    <a href="https://doi.org/10.1145/3746059.3747775" class="pub-link doi" target="_blank">
-                        <span>🔗</span> DOI
-                    </a>
-                </div>
-                <button class="bibtex-btn" onclick="toggleBibtex(this)">Show BibTeX</button>
-                <div class="bibtex-container">
-                    <div class="bibtex-code">
-                        <button class="copy-btn" onclick="copyBibtex(this)">Copy</button>
-@inproceedings{10.1145/3746059.3747775,
-author = {Noeske, Richard Huynh and Bhardwaj, Ayush and Khawaja, Abbas and Kim, Jin Ryong},
-title = {UltraEdit: In-Situ Design Environment for Ultrasound Haptization},
-year = {2025},
-isbn = {9798400720376},
-publisher = {Association for Computing Machinery},
-address = {New York, NY, USA},
-url = {https://doi.org/10.1145/3746059.3747775},
-doi = {10.1145/3746059.3747775},
-abstract = {We present UltraEdit, an in-situ design environment that enables users to directly edit ultrasound haptic sensations in VR using barehand interactions. UltraEdit represents haptic sensations as tangible objects, called blobs, which users can modify or apply to 3D objects through intuitive hand gestures. Users can create, edit, copy, and apply blobs, allowing them to work with multiple haptic sensations to design virtual objects with diverse tactile feedback. Additionally, UltraEdit allows users to create spatial and temporal haptic patterns using time blobs and spatial drawing features. Users can draw custom-shaped haptic patterns directly on their hands, adapting to comprehensive design scenarios. To evaluate UltraEdit, we conducted an exploratory user study assessing its usability, effectiveness, and ease of learning. We also compared its performance to an existing desktop-based haptic editing tool. Participants found UltraEdit intuitive to learn, enjoyable to use, and effective for adding haptic feedback to virtual objects.},
-booktitle = {Proceedings of the 38th Annual ACM Symposium on User Interface Software and Technology},
-articleno = {164},
-numpages = {18},
-keywords = {Immersive authoring tool, Mid-air haptics, Ultrasound haptic display, 3D user interface},
-location = {},
-series = {UIST '25}
-}</div>
-                </div>
-            </div>
+      document.getElementById('root').innerHTML = `
+        ${heroHtml}
 
-            <div class="publication">
-                <h3>Virtual Streamer with Conversational and Tactile Interaction</h3>
-                <p class="authors">Vaishnavi Josyula, Sowresh Mecheri-Senthil, <b>Abbas Khawaja</b>, Jose M. Garcia, Ayush Bhardwaj, Ashish Pratap, Jin Ryong Kim</p>
-                <p class="venue">2024 IEEE Conference on Virtual Reality and 3D User Interfaces Abstracts and Workshops (VRW)</p>
-                <div class="publication-links">
-                    <a href="https://doi.org/10.1109/VRW62533.2024.00332" class="pub-link doi" target="_blank">
-                        <span>🔗</span> DOI
-                    </a>
-                </div>
-                <button class="bibtex-btn" onclick="toggleBibtex(this)">Show BibTeX</button>
-                <div class="bibtex-container">
-                    <div class="bibtex-code">
-                        <button class="copy-btn" onclick="copyBibtex(this)">Copy</button>
-@INPROCEEDINGS{10536248,
-  author={Josyula, Vaishnavi and Mecheri-Senthil, Sowresh and Khawaja, Abbas and Garcia, Jose M. and Bhardwaj, Ayush and Pratap, Ashish and Kim, Jin Ryong},
-  booktitle={2024 IEEE Conference on Virtual Reality and 3D User Interfaces Abstracts and Workshops (VRW)}, 
-  title={Virtual Streamer with Conversational and Tactile Interaction}, 
-  year={2024},
-  volume={},
-  number={},
-  pages={1072-1073},
-  abstract={This paper introduces an approach to an interactive virtual streamer that provides conversational and tactile interactions, offering insights into levels of immersion and personalization for the user. User interaction is categorized into various types, such as the spatial nature of the virtual streamer's stream, along with conversational and tactile interactions with the streamer. We deploy the virtual streamer in a VR environment and conclude the efficiency of user interactions with the virtual streamer via a scenario-based assessment.},
-  keywords={Solid modeling;Three-dimensional displays;Conferences;Avatars;Prototypes;Immersive experience;User interfaces;Virtual Streamer;Haptic Interaction;Conversational Interaction;Avatar Interaction;Large Language Models},
-  doi={10.1109/VRW62533.2024.00332},
-  ISSN={},
-  month={March},
-}</div>
-                </div>
-            </div>
+        <div class="home-section">
+          <div class="home-section-header">
+            <h2 class="section-heading">${isUr ? 'تحقیقات' : 'Publications'}</h2>
+            <a href="publications.html" class="btn btn-ghost">${isUr ? 'سب دیکھیں' : 'View All'} →</a>
+          </div>
+          <div class="pub-compact">${pubsHtml}</div>
+        </div>
 
-            <div class="publication">
-                <h3>Demonstrating Virtual Streamer with Conversational and Tactile Interaction</h3>
-                <p class="authors">Vaishnavi Josyula, Sowresh Mecheri-Senthil, <b>Abbas Khawaja</b>, Jose M. Garcia, Ayush Bhardwaj, Ashish Pratap, Jin Ryong Kim</p>
-                <p class="venue">2024 IEEE Conference on Virtual Reality and 3D User Interfaces Abstracts and Workshops (VRW)</p>
-                <div class="publication-links">
-                    <a href="https://doi.org/10.1109/VRW62533.2024.00395" class="pub-link doi" target="_blank">
-                        <span>🔗</span> DOI
-                    </a>
-                </div>
-                <button class="bibtex-btn" onclick="toggleBibtex(this)">Show BibTeX</button>
-                <div class="bibtex-container">
-                    <div class="bibtex-code">
-                        <button class="copy-btn" onclick="copyBibtex(this)">Copy</button>
-@INPROCEEDINGS{10536542,
-  author={Josyula, Vaishnavi and Garcia, Jose M. and Mecheri-Senthil, Sowresh and Bhardwaj, Ayush and Kim, Jin Ryong and Khawaja, Abbas and Pratap, Ashish},
-  booktitle={2024 IEEE Conference on Virtual Reality and 3D User Interfaces Abstracts and Workshops (VRW)}, 
-  title={Demonstrating Virtual Streamer with Conversational and Tactile Interaction}, 
-  year={2024},
-  volume={},
-  number={},
-  pages={1202-1203},
-  abstract={This paper introduces an approach to an interactive virtual streamer that provides conversational and tactile interactions, demonstrating insights into levels of immersion and personalization for the user. User interaction is categorized into various types, such as the spatial nature of the virtual streamer's stream, along with conversational and tactile interactions with the streamer. We demonstrate the virtual streamer in VR and conclude the efficiency of user interactions with the virtual streamer via a scenario-based assessment.},
-  keywords={Three-dimensional displays;Conferences;Virtual reality;User interfaces;Virtual Human;Haptic Interaction;Conversational Interaction;Avatar Interaction},
-  doi={10.1109/VRW62533.2024.00395},
-  ISSN={},
-  month={March},
-}</div>
-                </div>
-            </div>
-        </section>
+        <div class="home-section">
+          <div class="home-section-header">
+            <h2 class="section-heading">${isUr ? 'تحقیقی منصوبے' : 'Research Projects'}</h2>
+            <a href="research.html" class="btn btn-ghost">${isUr ? 'سب دیکھیں' : 'View All'} →</a>
+          </div>
+          <div class="proj-grid-home">${projsHtml}</div>
+        </div>
 
-        <section id="research">
-            <h2>Research Projects</h2>
-            <div class="project-grid">
-                <div class="project-card">
-                    <h3>UltraEdit</h3>
-                    <p>Developed an in-situ design environment for ultrasound haptization, enabling real-time feedback and adjustments during the design process.</p>
-                    <div class="video-container">
-                        <iframe width="100%" height="200" src="https://www.youtube.com/embed/0f57QJo3-Zw" 
-                            title="UltraEdit Project Video" frameborder="0"
-                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
-                            allowfullscreen></iframe>
-                    </div>
-                    <div>
-                        <span class="tech-tag">Haptic Editing Tool</span>
-                        <span class="tech-tag">Ultrasound Haptics</span>
-                        <span class="tech-tag">Interaction Design</span>
-                    </div>
-                </div>
+        <div class="home-section">
+          <h2 class="section-heading">${isUr ? 'تکنیکی مہارتیں' : 'Technical Skills'}</h2>
+          <div class="skills-strip">${skillsHtml}</div>
+        </div>
+      `;
 
-                <div class="project-card">
-                    <h3>Latency Sensitivity</h3>
-                    <p>Investigated the sensitivity of latency in haptic feedback, focusing on increased latency tolerance with multimodal haptics.</p>
-                    <div>
-                        <span class="tech-tag">Virtual Reality</span>
-                        <span class="tech-tag">Multimodal Haptics</span>
-                        <span class="tech-tag">Network Latency</span>
-                    </div>
-                </div>
-
-                <div class="project-card">
-                    <h3>VR-Dialogues</h3>
-                    <p>Developed an immersive VR conversational system that generates realistic, dynamic interactions between a user and two virtual agents.</p>
-                    <div class="video-container">
-                        <iframe width="100%" height="200" src="https://www.youtube.com/embed/-5LwEqT_XU0"
-                            title="VR Dialogues Project Video" frameborder="0"
-                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                            allowfullscreen></iframe>
-                    </div>
-                    <div>
-                        <span class="tech-tag">Virtual Reality</span>
-                        <span class="tech-tag">Human-AI Interaction</span>
-                        <span class="tech-tag">Prompt Engineering</span>
-                    </div>
-                </div>
-                
-                <div class="project-card">
-                    <h3>Virtual Streamer</h3>
-                    <p>Developed a VR environment where users can interact with a full-body virtual agent using haptic feedback and voice commands.</p>
-                    <div class="video-container">
-                        <iframe width="100%" height="200" src="https://www.youtube.com/embed/RLnOVrxDAzI"
-                            title="Virtual Streamer Project Video" frameborder="0"
-                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                            allowfullscreen></iframe>
-                    </div>
-                    <div>
-                        <span class="tech-tag">Virtual Reality</span>
-                        <span class="tech-tag">Vibrotactile Haptics</span>
-                        <span class="tech-tag">Human-AI Interaction</span>
-                        <span class="tech-tag">Prompt Engineering</span>
-                    </div>
-                </div>
-
-                <div class="project-card">
-                    <h3>AR Voice Captions</h3>
-                    <p>Developed an AR application for the MagicLeap 2 that provides real-time captions for users through speech bubbles next to the speaker's face.</p>
-                    <div>
-                        <span class="tech-tag">Augmented Reality</span>
-                        <span class="tech-tag">Speech Recognition/Diarization</span>
-                        <span class="tech-tag">Accessibility</span>
-                        <span class="tech-tag">HTTP Communication</span>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <section id="skills">
-            <h2>Technical Skills</h2>
-            <div class="skills-container">
-                <span class="skill-badge">Unity & Unreal Engine</span>
-                <span class="skill-badge">C/C++/C#</span>
-                <span class="skill-badge">Python</span>
-                <span class="skill-badge">Haptics</span>
-                <span class="skill-badge">Virtual Reality</span>
-                <span class="skill-badge">3D Modeling/Printing</span>
-                <span class="skill-badge">UX/UI Design</span>
-                <span class="skill-badge">Computer Animation</span>
-                <span class="skill-badge">HTTP/TCP/UDP Communication</span>
-            </div>
-        </section>
-
-        <section id="contact">
-            <h2>Get In Touch</h2>
-            <p style="text-align: center; margin-bottom: 20px;">Want to learn more about my research? Feel free to reach out!</p>
-            <div class="contact-links">
-                <a href="mailto:abbas.khawaja@gmail.com" class="contact-btn" target="_blank">Email</a>
-                <a href="https://linkedin.com/in/abbas-khawaja" class="contact-btn" target="_blank">LinkedIn</a>
-                <a href="https://github.com/FireboltLegend" class="contact-btn" target="_blank">GitHub</a>
-            </div>
-        </section>
-
-        <footer>
-            <p>&copy; 2026 Abbas Khawaja. All rights reserved.</p>
-        </footer>
-    </div>
-
-    <script>
-        function toggleBibtex(btn) {
-            const container = btn.nextElementSibling;
-            container.classList.toggle('active');
-            btn.textContent = container.classList.contains('active') ? 'Hide BibTeX' : 'Show BibTeX';
-        }
-
-        function copyBibtex(btn) {
-            const codeBlock = btn.parentElement;
-            const text = codeBlock.textContent.replace('Copy', '').trim();
-            
-            navigator.clipboard.writeText(text).then(() => {
-                const originalText = btn.textContent;
-                btn.textContent = 'Copied!';
-                btn.classList.add('copied');
-                
-                setTimeout(() => {
-                    btn.textContent = originalText;
-                    btn.classList.remove('copied');
-                }, 2000);
-            });
-        }
-
-        const urduTexts = {
-            "Abbas Khawaja": "عباس خواجہ",
-            "About": "میرے بارے میں",
-            "About Me": "میرے بارے میں",
-            "I’m a Computer Science Student at the University of Texas at Dallas (UTD) and an Undergraduate Research Assistant in the UTD Multimodal Interaction (MI) Lab. I am an aspiring PhD Student and have strong experience in Game Development through my Research in Virtual Reality (VR) and Video Game Projects.": "میں یونیورسٹی آف ٹیکساس ایٹ ڈلاس (یو ٹی ڈی) میں کمپیوٹر سائنس کا طالب علم ہوں اور یو ٹی ڈی ملٹی موڈل انٹریکشن (ایم آئی) لیب میں انڈرگریجویٹ ریسرچ اسسٹنٹ ہوں۔ میں ایک ابھرتا ہوا پی ایچ ڈی طالب علم ہوں اور ورچوئل ریئلٹی (وی آر) اور ویڈیو گیم پروجیکٹس میں اپنی تحقیق کے ذریعے گیم ڈیولپمنٹ میں مضبوط تجربہ رکھتا ہوں۔",
-            "Publications": "تحقیقات",
-            "Research": "تحقیق",
-            "Research Projects": "تحقیقی منصوبے",
-            "Developed an in-situ design environment for ultrasound haptization, enabling real-time feedback and adjustments during the design process.": "الٹراساؤنڈ ہیپٹائزیشن کے لیے ایک ان سائٹ ڈیزائن ماحول تیار کیا، جو ڈیزائن کے عمل کے دوران حقیقی وقت کی فیڈ بیک اور ایڈجسٹمنٹ کو ممکن بناتا ہے۔",
-            "Investigated the sensitivity of latency in haptic feedback, focusing on increased latency tolerance with multimodal haptics.": "ہیپٹک فیڈ بیک میں لیٹنسی کی حساسیت کی تحقیق کی، خاص طور پر ملٹی موڈل ہیپٹکس کے ساتھ بڑھتی ہوئی لیٹنسی برداشت پر توجہ دی۔",
-            "Developed an immersive VR conversational system that generates realistic, dynamic interactions between a user and two virtual agents.": "ایک جامع وی آر مکالماتی نظام تیار کیا جو صارف اور دو ورچوئل ایجنٹس کے درمیان حقیقت پسندانہ، متحرک تعاملات پیدا کرتا ہے۔",
-            "Developed a VR environment where users can interact with a full-body virtual agent using haptic feedback and voice commands.": "ایک وی آر ماحول تیار کیا جہاں صارفین ہیپٹک فیڈ بیک اور وائس کمانڈز کا استعمال کرتے ہوئے ایک مکمل جسمانی ورچوئل ایجنٹ کے ساتھ بات چیت کر سکتے ہیں۔",
-            "Developed an AR application for the MagicLeap 2 that provides real-time captions for users through speech bubbles next to the speaker's face.": "میجک لیپ 2 کے لیے ایک اے آر ایپلیکیشن تیار کی جو اسپیکر کے چہرے کے ساتھ تقریری بلبلوں کے ذریعے صارفین کو حقیقی وقت کی کیپشنز فراہم کرتی ہے۔",
-            "Skills": "مہارتیں",
-            "Technical Skills": "تکنیکی مہارتیں",
-            "Haptics": "ہیپٹکس",
-            "Virtual Reality": "ورچوئل ریئلٹی",
-            "Human-AI Interaction": "انسان-اے آئی تعامل",
-            "Prompt Engineering": "پرومپٹ انجینئرنگ",
-            "Multimodal Haptics": "ملٹی موڈل ہیپٹکس",
-            "Network Latency": "نیٹ ورک لیٹنسی",
-            "Augmented Reality": "اگمینٹڈ ریئلٹی",
-            "Ultrasound Haptics": "الٹراساؤنڈ ہیپٹکس",
-            "Haptic Editing Tool": "ہیپٹک ایڈیٹنگ ٹول",
-            "Accessibility": "رسائی",
-            "Interaction Design": "انٹریکشن ڈیزائن",
-            "Speech Recognition/Diarization": "تقریر کی شناخت/ڈائریائزیشن",
-            "HTTP/TCP/UDP Communication": "HTTP/TCP/UDP مواصلات",
-            "HTTP Communication": "HTTP مواصلات",
-            "UX/UI Design": "یو ایکس/یو آئی ڈیزائن",
-            "3D Modeling/Printing": "3D ماڈلنگ/پرنٹنگ",
-            "Computer Animation": "کمپیوٹر اینیمیشن",
-            "Unity & Unreal Engine": "یونٹی اور انریل انجن",
-            "C/C++/C#": "C/C++/C#",
-            "Python": "پائتھن",
-            "Vibrotactile Haptics": "وائبروٹیکٹائل ہیپٹکس",
-            "Contact": "رابطہ کریں",
-            "Get In Touch": "رابطہ کریں",
-            "VR & Haptics Researcher": "وی آر اور ہیپٹکس محقق",
-            "Want to learn more about my research? Feel free to reach out!":
-            "کیا آپ میری تحقیق کے بارے میں مزید جاننا چاہتے ہیں؟ بلا جھجک رابطہ کریں!",
-            "&copy; 2025 Abbas Khawaja. All rights reserved.": " 2025 عباس خواجہ۔ جملہ حقوق محفوظ ہیں۔",
-            "🇺🇸 English / 🇵🇰 اردو": "🇺🇸 انگریزی / 🇵🇰 اردو"
-        };
-
-        let isUrdu = false;
-
-        document.getElementById("toggle-lang").addEventListener("click", () => {
-            isUrdu = !isUrdu;
-            document.documentElement.lang = isUrdu ? "ur" : "en";
-            document.body.dir = isUrdu ? "rtl" : "ltr";
-            document.body.style.fontFamily = isUrdu
-            ? "'Noto Nastaliq Urdu', serif"
-            : "'Segoe UI', Tahoma, Geneva, Verdana, sans-serif";
-            document.querySelector("h1").style.lineHeight = isUrdu ? "1.5" : "1.3";
-            document.querySelector("h1").style.paddingBottom = isUrdu ? "15px" : "10px";
-
-            document.querySelectorAll("h1, h2, p, a, span, button, .subtitle").forEach(el => {
-            const text = el.textContent.trim();
-            if (isUrdu && urduTexts[text]) el.textContent = urduTexts[text];
-            else if (!isUrdu) {
-                const eng = Object.keys(urduTexts).find(k => urduTexts[k] === text);
-                if (eng) el.textContent = eng;
-            }
-            });
-        });
-    </script>
+      document.title = (isUr ? m.name_ur : m.name) + ' — VR & Haptics Researcher';
+    }
+  </script>
 </body>
 </html>

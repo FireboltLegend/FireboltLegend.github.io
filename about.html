@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About — Abbas Khawaja</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .about-layout {
+      display: grid;
+      grid-template-columns: 220px 1fr;
+      gap: 50px;
+      align-items: start;
+    }
+
+    .about-sidebar {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 20px;
+      position: sticky;
+      top: calc(var(--nav-h) + 30px);
+    }
+
+    .about-avatar {
+      width: 180px; height: 180px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid rgba(100,200,255,0.35);
+      box-shadow: 0 0 35px rgba(100,200,255,0.18);
+      transition: transform 0.3s;
+    }
+    .about-avatar:hover { transform: scale(1.04); }
+
+    .about-name {
+      font-size: 1.1em;
+      font-weight: 800;
+      text-align: center;
+    }
+
+    .about-sub {
+      font-size: 0.85em;
+      color: var(--accent-cyan);
+      text-align: center;
+      font-weight: 600;
+    }
+
+    .sidebar-links {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      width: 100%;
+    }
+
+    .sidebar-link {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 14px;
+      border-radius: 10px;
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.85em;
+      font-weight: 600;
+      transition: all 0.2s;
+    }
+    .sidebar-link:hover {
+      color: var(--accent-cyan);
+      border-color: rgba(100,200,255,0.3);
+      background: var(--card-hover);
+      transform: translateX(3px);
+    }
+
+    .about-body h2 { margin-bottom: 20px; }
+
+    .about-bio {
+      font-size: 1.05em;
+      line-height: 1.8;
+      color: var(--text-primary);
+      margin-bottom: 40px;
+    }
+
+    .about-bio a {
+      color: var(--accent-cyan);
+      text-decoration: none;
+      border-bottom: 1px solid rgba(100,200,255,0.3);
+      transition: border-color 0.2s;
+    }
+    .about-bio a:hover { border-color: var(--accent-cyan); }
+
+    .skills-section h3 {
+      font-size: 1.1em;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 16px;
+      font-family: var(--font-mono);
+      font-size: 0.82em;
+    }
+
+    .skills-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .skill-chip {
+      padding: 9px 20px;
+      border-radius: 25px;
+      background: linear-gradient(135deg, rgba(100,200,255,0.07), rgba(168,85,247,0.07));
+      border: 1px solid rgba(100,200,255,0.18);
+      font-size: 0.88em;
+      font-weight: 600;
+      transition: all 0.2s;
+    }
+    .skill-chip:hover {
+      background: linear-gradient(135deg, rgba(100,200,255,0.14), rgba(20,184,166,0.14));
+      border-color: var(--accent-teal);
+      transform: translateY(-2px);
+    }
+
+    @media (max-width: 720px) {
+      .about-layout { grid-template-columns: 1fr; }
+      .about-sidebar { position: static; flex-direction: column; align-items: center; }
+      .sidebar-links { max-width: 280px; }
+    }
+  </style>
+</head>
+<body>
+  <div id="nav-mount"></div>
+  <div id="root" class="page-wrap"></div>
+  <footer class="site-footer">
+    <p>&copy; 2026 Abbas Khawaja. All rights reserved.</p>
+  </footer>
+
+  <script src="data-inline.js"></script>
+  <script src="config.js"></script>
+  <script src="site.js"></script>
+  <script>
+    async function renderPage() {
+      const data = await loadData();
+      const isUr = Lang.isUrdu();
+      const m = data.meta;
+      const a = data.about;
+
+      document.getElementById('nav-mount').innerHTML = buildNav('about.html');
+      document.getElementById('nav-mount')
+        .querySelector('#lang-toggle')
+        .onclick = () => { Lang.toggle(); renderPage(); };
+
+      const name     = isUr ? (m.name_ur     || m.name)     : m.name;
+      const subtitle = isUr ? (m.subtitle_ur || m.subtitle) : m.subtitle;
+      const bio      = isUr ? (a.bio_ur      || a.bio)      : a.bio;
+
+      const skillsHtml = data.skills.map(s => {
+        const sn = isUr ? (s.name_ur || s.name) : s.name;
+        return `<span class="skill-chip">${escHtml(sn)}</span>`;
+      }).join('');
+
+      document.getElementById('root').innerHTML = `
+        <h1 class="section-heading" style="margin-bottom:50px">
+          ${isUr ? 'میرے بارے میں' : 'About Me'}
+        </h1>
+
+        <div class="about-layout">
+          <aside class="about-sidebar">
+            <img class="about-avatar" src="${escHtml(m.profilePic)}" alt="${escHtml(name)}">
+            <div class="about-name gradient-text">${escHtml(name)}</div>
+            <div class="about-sub">${escHtml(subtitle)}</div>
+            <div class="sidebar-links">
+              <a class="sidebar-link" href="mailto:${escHtml(m.email)}">
+                ✉ ${escHtml(m.email)}
+              </a>
+              <a class="sidebar-link" href="${escHtml(m.linkedin)}" target="_blank">
+                🔗 LinkedIn
+              </a>
+              <a class="sidebar-link" href="${escHtml(m.github)}" target="_blank">
+                ⌨ GitHub
+              </a>
+            </div>
+          </aside>
+
+          <div class="about-body">
+            <h2 class="section-heading">${isUr ? 'سوانح' : 'Biography'}</h2>
+            <p class="about-bio">
+              ${escHtml(bio).replace(
+                escHtml(a.labName),
+                `<a href="${escHtml(a.labUrl)}" target="_blank">${escHtml(a.labName)}</a>`
+              )}
+            </p>
+
+            <div class="skills-section">
+              <h3>${isUr ? 'تکنیکی مہارتیں' : 'Technical Skills'}</h3>
+              <div class="skills-grid">${skillsHtml}</div>
+            </div>
+          </div>
+        </div>
+      `;
+
+      document.title = (isUr ? 'میرے بارے میں' : 'About') + ' — ' + (isUr ? m.name_ur : m.name);
+    }
+  </script>
+</body>
+</html>

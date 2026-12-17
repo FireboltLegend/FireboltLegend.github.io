@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Publications — Abbas Khawaja</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .pub-list {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .pub-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 30px;
+      border-left: 4px solid transparent;
+      transition: all 0.25s;
+    }
+    .pub-card:hover {
+      border-left-color: var(--accent-purple);
+      background: var(--card-hover);
+      transform: translateX(4px);
+    }
+    .pub-card:target {
+      border-left-color: var(--accent-cyan);
+      background: rgba(100,200,255,0.05);
+      box-shadow: 0 0 0 1px rgba(100,200,255,0.2), 0 8px 30px rgba(100,200,255,0.1);
+    }
+
+    .pub-title {
+      font-size: 1.12em;
+      font-weight: 700;
+      color: var(--accent-cyan);
+      line-height: 1.45;
+      margin-bottom: 10px;
+    }
+
+    .pub-authors {
+      font-size: 0.88em;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+      line-height: 1.5;
+    }
+
+    .pub-authors strong {
+      color: var(--text-primary);
+      font-weight: 700;
+    }
+
+    .pub-venue {
+      font-size: 0.88em;
+      color: var(--accent-purple);
+      font-style: italic;
+      margin-bottom: 14px;
+    }
+
+    .pub-abstract {
+      font-size: 0.88em;
+      color: var(--text-muted);
+      line-height: 1.65;
+      margin-bottom: 16px;
+    }
+
+    .pub-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+
+    .pub-year {
+      font-family: var(--font-mono);
+      font-size: 0.75em;
+      color: var(--accent-purple);
+      background: rgba(168,85,247,0.1);
+      border: 1px solid rgba(168,85,247,0.25);
+      border-radius: 6px;
+      padding: 2px 8px;
+      margin-bottom: 10px;
+      display: inline-block;
+    }
+
+    .pub-tags { margin-top: 12px; }
+  </style>
+</head>
+<body>
+  <div id="nav-mount"></div>
+  <div id="root" class="page-wrap"></div>
+  <footer class="site-footer">
+    <p>&copy; 2026 Abbas Khawaja. All rights reserved.</p>
+  </footer>
+
+  <script src="data-inline.js"></script>
+  <script src="config.js"></script>
+  <script src="site.js"></script>
+  <script>
+    async function renderPage() {
+      const data = await loadData();
+      const isUr = Lang.isUrdu();
+      const m = data.meta;
+
+      document.getElementById('nav-mount').innerHTML = buildNav('publications.html');
+      document.getElementById('nav-mount')
+        .querySelector('#lang-toggle')
+        .onclick = () => { Lang.toggle(); renderPage(); };
+
+      const pubsHtml = data.publications.map((p, i) => {
+        const title   = isUr ? (p.title_ur   || p.title)   : p.title;
+        const venue   = isUr ? (p.venue_ur   || p.venue)   : p.venue;
+        const authors = isUr ? (p.authors_ur || p.authors) : p.authors;
+        const abstract= isUr ? (p.abstract_ur|| p.abstract): p.abstract;
+
+        // Bold Abbas's name
+        const boldName = isUr ? 'عباس خواجہ' : 'Abbas Khawaja';
+        const authorsFormatted = escHtml(authors).replace(
+          escHtml(boldName), `<strong>${escHtml(boldName)}</strong>`
+        );
+
+        const doiBtn  = p.doi  ? `<a href="${escHtml(p.doi)}"  class="btn btn-outline btn-doi"  target="_blank">🔗 DOI</a>` : '';
+        const pdfBtn  = p.pdf  ? `<a href="${escHtml(p.pdf)}"  class="btn btn-outline btn-pdf"  target="_blank">📄 PDF</a>` : '';
+        const projBtn = p.project ? `<a href="${escHtml(p.project)}" class="btn btn-outline btn-proj" target="_blank">🔬 Project</a>` : '';
+
+        const tagsHtml = (p.tags || []).map(t => `<span class="tag">${escHtml(t)}</span>`).join('');
+
+        const bibtexId = `bib-${p.id}`;
+        const bibtexHtml = p.bibtex ? `
+          <button class="bibtex-toggle" onclick="toggleBibtex(this)">▼ BibTeX</button>
+          <div class="bibtex-wrap">
+            <div class="bibtex-code"><button class="copy-btn" onclick="copyBibtex(this)">Copy</button>${escHtml(p.bibtex)}</div>
+          </div>` : '';
+
+        return `
+          <div class="pub-card" id="${escHtml(p.id)}">
+            <div class="pub-year">${p.year}</div>
+            <div class="pub-title">${escHtml(title)}</div>
+            <div class="pub-authors">${authorsFormatted}</div>
+            <div class="pub-venue">${escHtml(venue)}</div>
+            ${abstract ? `<div class="pub-abstract">${escHtml(abstract)}</div>` : ''}
+            <div class="pub-actions">
+              ${doiBtn}${pdfBtn}${projBtn}
+              ${bibtexHtml}
+            </div>
+            ${tagsHtml ? `<div class="pub-tags">${tagsHtml}</div>` : ''}
+          </div>`;
+      }).join('');
+
+      document.getElementById('root').innerHTML = `
+        <h1 class="section-heading" style="margin-bottom:40px">
+          ${isUr ? 'تحقیقات' : 'Publications'}
+        </h1>
+        <div class="pub-list">${pubsHtml}</div>
+      `;
+
+      document.title = (isUr ? 'تحقیقات' : 'Publications') + ' — ' + (isUr ? m.name_ur : m.name);
+
+      // Scroll to hash after render
+      if (location.hash) {
+        setTimeout(() => {
+          const el = document.querySelector(location.hash);
+          if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }, 80);
+      }
+    }
+  </script>
+</body>
+</html>

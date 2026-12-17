@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Research — Abbas Khawaja</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .proj-list {
+      display: flex;
+      flex-direction: column;
+      gap: 32px;
+    }
+
+    .proj-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 30px;
+      transition: all 0.25s;
+      display: grid;
+      grid-template-columns: 1fr 320px;
+      gap: 28px;
+      align-items: start;
+    }
+    .proj-card:hover {
+      border-color: rgba(168,85,247,0.35);
+      background: rgba(168,85,247,0.03);
+      transform: translateY(-3px);
+      box-shadow: 0 12px 35px rgba(168,85,247,0.1);
+    }
+    .proj-card:target {
+      border-color: var(--accent-cyan);
+      background: rgba(100,200,255,0.04);
+      box-shadow: 0 0 0 1px rgba(100,200,255,0.18), 0 8px 30px rgba(100,200,255,0.08);
+    }
+
+    /* No video: full width */
+    .proj-card.no-media {
+      grid-template-columns: 1fr;
+    }
+
+    .proj-card-title {
+      font-size: 1.25em;
+      font-weight: 800;
+      color: var(--accent-purple);
+      margin-bottom: 12px;
+      letter-spacing: -0.01em;
+    }
+
+    .proj-card-desc {
+      font-size: 0.92em;
+      color: var(--text-muted);
+      line-height: 1.7;
+      margin-bottom: 18px;
+    }
+
+    .proj-related-pub {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.82em;
+      color: var(--accent-teal);
+      text-decoration: none;
+      border: 1px solid rgba(20,184,166,0.25);
+      background: rgba(20,184,166,0.07);
+      padding: 5px 12px;
+      border-radius: 16px;
+      margin-top: 8px;
+      transition: all 0.2s;
+    }
+    .proj-related-pub:hover {
+      background: rgba(20,184,166,0.14);
+      border-color: var(--accent-teal);
+      transform: translateY(-1px);
+    }
+
+    .proj-media {
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 0 25px rgba(100,200,255,0.1);
+    }
+    .proj-media iframe { display: block; width: 100%; height: 200px; }
+    .proj-media img { display: block; width: 100%; object-fit: cover; }
+
+    .proj-tags { margin-top: 14px; }
+
+    @media (max-width: 760px) {
+      .proj-card { grid-template-columns: 1fr; }
+      .proj-media { order: -1; }
+    }
+  </style>
+</head>
+<body>
+  <div id="nav-mount"></div>
+  <div id="root" class="page-wrap"></div>
+  <footer class="site-footer">
+    <p>&copy; 2026 Abbas Khawaja. All rights reserved.</p>
+  </footer>
+
+  <script src="data-inline.js"></script>
+  <script src="config.js"></script>
+  <script src="site.js"></script>
+  <script>
+    async function renderPage() {
+      const data = await loadData();
+      const isUr = Lang.isUrdu();
+      const m = data.meta;
+
+      document.getElementById('nav-mount').innerHTML = buildNav('research.html');
+      document.getElementById('nav-mount')
+        .querySelector('#lang-toggle')
+        .onclick = () => { Lang.toggle(); renderPage(); };
+
+      const projsHtml = data.projects.map(p => {
+        const title = isUr ? (p.title_ur       || p.title)       : p.title;
+        const desc  = isUr ? (p.description_ur || p.description) : p.description;
+        const tags  = isUr ? (p.tags_ur        || p.tags)        : p.tags;
+
+        const tagsHtml = (tags || []).map(t => `<span class="tag">${escHtml(t)}</span>`).join('');
+
+        // Related publication link
+        let relPubHtml = '';
+        if (p.relatedPub) {
+          const relPub = data.publications.find(pub => pub.id === p.relatedPub);
+          if (relPub) {
+            const relTitle = isUr ? (relPub.title_ur || relPub.title) : relPub.title;
+            relPubHtml = `
+              <a class="proj-related-pub" href="publications.html#${escHtml(relPub.id)}">
+                📄 ${isUr ? 'متعلقہ اشاعت' : 'Related Publication'}: ${escHtml(relTitle.length > 60 ? relTitle.slice(0,60)+'…' : relTitle)}
+              </a>`;
+          }
+        }
+
+        // Media (video or image)
+        let mediaHtml = '';
+        if (p.videoUrl) {
+          mediaHtml = `
+            <div class="proj-media">
+              <iframe src="${escHtml(p.videoUrl)}"
+                title="${escHtml(title)}"
+                frameborder="0"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowfullscreen></iframe>
+            </div>`;
+        } else if (p.image) {
+          mediaHtml = `
+            <div class="proj-media">
+              <img src="${escHtml(p.image)}" alt="${escHtml(title)}">
+            </div>`;
+        }
+
+        const hasMedia = !!mediaHtml;
+
+        return `
+          <div class="proj-card${hasMedia ? '' : ' no-media'}" id="${escHtml(p.id)}">
+            <div>
+              <div class="proj-card-title">${escHtml(title)}</div>
+              <div class="proj-card-desc">${escHtml(desc)}</div>
+              <div class="proj-tags">${tagsHtml}</div>
+              ${relPubHtml}
+            </div>
+            ${mediaHtml}
+          </div>`;
+      }).join('');
+
+      document.getElementById('root').innerHTML = `
+        <h1 class="section-heading" style="margin-bottom:40px">
+          ${isUr ? 'تحقیقی منصوبے' : 'Research Projects'}
+        </h1>
+        <div class="proj-list">${projsHtml}</div>
+      `;
+
+      document.title = (isUr ? 'تحقیق' : 'Research') + ' — ' + (isUr ? m.name_ur : m.name);
+
+      if (location.hash) {
+        setTimeout(() => {
+          const el = document.querySelector(location.hash);
+          if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }, 80);
+      }
+    }
+  </script>
+</body>
+</html>
